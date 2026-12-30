@@ -380,3 +380,52 @@ h1 .soort{display:block;font-family:'Albert Sans',sans-serif;font-weight:300;fon
 .spread .kop .verhaal .script{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-family:'Albert Sans',sans-serif;font-weight:600;transform:none}
 .spread .kop .verhaal .h3{font-size:clamp(26px,2.3vw,34px);line-height:1.1;text-wrap:balance}
 .spread .kop .verhaal p{font-size:1rem;line-height:1.65;margin-top:12px}
+
+/* projectbeelden: groot beeld naast de tekst, de rest samen op een verspringende rij */
+.spread.projectdroom{align-items:start;padding-bottom:clamp(40px,5vw,72px)}
+.spread.projectdroom .groot img{aspect-ratio:1/1;max-height:none}
+.spread.rij{padding-top:0;align-items:start;gap:clamp(20px,3vw,48px)}
+.spread.rij.n2{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.spread.rij.n3{grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3.4fr)}
+.spread.rij figure img{aspect-ratio:4/3}
+.spread.rij.n2 figure:first-child{margin-top:72px}
+.spread.rij.n2 figure:last-child img{aspect-ratio:3/2}
+.spread.rij.n3 figure:nth-child(2){margin-top:80px}
+.spread.rij.n3 figure:nth-child(3){margin-top:32px}
+.spread.rij.n3 figure:nth-child(3) img{aspect-ratio:4/5}
+@media(max-width:860px){.spread.rij.n2,.spread.rij.n3{grid-template-columns:1fr}.spread.rij figure:nth-child(n){margin-top:0}.spread.rij figure:nth-child(n) img,.spread.projectdroom .groot img{aspect-ratio:4/3}}
+
+/* projectpagina in twee doorlopende kolommen, zonder gaten */
+.spread.kolommen .links,.spread.kolommen .rechts{display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(36px,4vw,56px);min-width:0}
+.spread.kolommen .links figure img{aspect-ratio:4/5}
+.spread.kolommen .rechts figure:not(.groot){width:84%;align-self:flex-start}
+.spread.kolommen .rechts figure:not(.groot) img{aspect-ratio:4/3}
+@media(max-width:860px){.spread.kolommen .links figure img,.spread.kolommen .rechts figure img{aspect-ratio:4/3}.spread.kolommen .rechts figure:not(.groot){width:100%}}
+.spread.kolommen .rechts figure:not(.groot) + figure{align-self:flex-end}
+.spread.kolommen .rechts figure:not(.groot) + figure img{aspect-ratio:16/10}
+@media(min-width:861px){
+body .spread.kolommen .links figure:has(img[src*="r5."]) img{aspect-ratio:5/8}
+}
+@media(min-width:861px){body .spread.kolommen .rechts figure.groot + figure{width:100%}}
+
+/* slotband in zandkleur met oranje knop */
+body .cta-band{background:var(--sa);color:var(--bo)}
+body .cta-band a.btn{background:var(--or);color:var(--bo)}
+body .cta-band a.btn:before{background:var(--bo)}
+body .cta-band a.btn:hover{color:var(--cr)}
+
+/* wisselend droomwoord in wit */
+body .dream .woord{color:#fff}
+
+/* slotblok op home: beeld naast de vraag */
+.slot{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;background:var(--sa);color:var(--bo)}
+.slot figure{margin:0;position:relative;min-height:520px}
+.slot figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot .txt{align-self:center;padding:clamp(48px,6vw,90px) clamp(24px,5vw,70px)}
+.slot .klein{color:var(--or);font-weight:600}
+.slot h2{font-size:clamp(36px,4.6vw,60px);line-height:1.02;margin:14px 0 30px}
+.slot p{margin:16px 0 0;font-size:14px}
+body .slot a.btn{background:var(--or);color:var(--bo)}
+body .slot a.btn:before{background:var(--bo)}
+body .slot a.btn:hover{color:var(--cr)}
+@media(max-width:860px){.slot{grid-template-columns:1fr}.slot figure{min-height:0;aspect-ratio:4/3}}
