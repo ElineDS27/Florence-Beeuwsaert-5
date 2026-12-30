@@ -429,3 +429,7 @@ body .slot a.btn{background:var(--or);color:var(--bo)}
 body .slot a.btn:before{background:var(--bo)}
 body .slot a.btn:hover{color:var(--cr)}
 @media(max-width:860px){.slot{grid-template-columns:1fr}.slot figure{min-height:0;aspect-ratio:4/3}}
+
+.dream .droomlink{align-self:flex-start;margin-top:6px;color:var(--cr);font-size:16px;font-weight:500;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.dream:before{background:linear-gradient(0deg,rgba(40,15,8,.72),rgba(40,15,8,.34) 55%)}
+.dream .droomlink{text-shadow:0 1px 8px rgba(40,15,8,.7)}
