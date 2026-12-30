@@ -187,16 +187,17 @@ html.trans-in .fb-trans{opacity:1;transition:none}
 .on-photo .site-head .brand .on-dark{display:block}
 
 /* projecten: twee grote beelden, rechte hoeken, beschrijving eronder */
-.grid3.werk{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 8px;row-gap:40px!important}
+.grid3.werk{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 12px}
 .werk .card{gap:12px}
 .werk .card .ph,.werk .card img{border-radius:3px}
-.werk .card .ph,.werk .card img{aspect-ratio:1/1}
+.werk .card .ph,.werk .card img{aspect-ratio:4/3}
 .werk .card img{height:100%}
 .werk .ph.leeg{background:var(--sa)}
 .werk .card .meta{flex-direction:column;align-items:flex-start;gap:4px}
 .werk .card .meta strong{font-size:22px}
 .werk .card .meta span{white-space:normal}
-@media(max-width:700px){.grid3.werk{grid-template-columns:1fr}}
+@media(max-width:900px){.grid3.werk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid3.werk{grid-template-columns:1fr}}
 .grid3.werk{padding-left:0;padding-right:0}
 
 /* afsluiter als oranje-rood accentblok */
@@ -276,36 +277,93 @@ section.cta{background:var(--or);padding-top:clamp(80px,10vw,150px)}
 .droomblok .tekst{z-index:1}
 @media(max-width:800px){.droomblok:after{background:linear-gradient(0deg,rgba(35,12,8,.88),rgba(35,12,8,.6) 35%,rgba(35,12,8,0) 60%)}}
 
-/* handgeschreven details (woordjes: Signature, als afbeelding uit Canva) */
-.hw img{display:block;height:auto;transform:rotate(-4deg)}
-.hw-concept img{width:clamp(160px,15vw,210px);margin:0 auto 6px}
-.droomblok .tekst .hw img{position:static;width:clamp(230px,23vw,310px);height:auto;object-fit:contain}
-.cirkel{position:relative;display:inline-block}
-.cirkel svg{position:absolute;left:-10%;top:-12%;width:120%;height:128%;overflow:visible;pointer-events:none;fill:none;stroke:var(--or);stroke-width:2.2;stroke-linecap:round}
-.pijlknop{position:relative;display:inline-block}
-.pijlknop .hand{position:absolute;right:calc(100% + 52px);bottom:40%;width:126px}
-.pijlknop .hand img{display:block;width:126px;height:auto;transform:rotate(-8deg)}
-.pijlknop .hand svg{display:block;width:64px;height:36px;margin-left:100px;fill:none;stroke:var(--bo);stroke-width:1.8;stroke-linecap:round}
-@media(max-width:640px){.pijlknop .hand{right:calc(100% - 8px);bottom:88%;width:80px}.pijlknop .hand img{width:80px}.pijlknop .hand svg{margin-left:38px;width:40px;height:28px}}
-.hallo{display:flex;justify-content:flex-end;align-items:flex-start;gap:10px;padding:6px 6% 0 0}
-.hallo svg{width:60px;height:50px;flex:none;fill:none;stroke:var(--bo);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.hallo img{display:block;width:clamp(210px,22vw,300px);height:auto;margin-top:14px;transform:rotate(-4deg)}
-/* vijf woorden op een rij, elk met een dubbel gekraste cirkel */
-.woorden h2,.woorden .handwoorden{text-align:center}
-.handwoorden{list-style:none;margin:36px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:30px clamp(24px,3.4vw,56px)}
-.handwoorden li{position:relative;padding:8px 18px}
-.handwoorden li:nth-child(odd){transform:rotate(-3deg)}
-.handwoorden li:nth-child(even){transform:rotate(2deg)}
-.handwoorden img{display:block;height:clamp(68px,6.4vw,88px);width:auto;max-width:100%}
-.handwoorden svg{position:absolute;left:-4%;top:-2%;width:108%;height:104%;overflow:visible;pointer-events:none;fill:none;stroke:var(--or);stroke-width:1.8;stroke-linecap:round}
-.handwoorden img{filter:drop-shadow(.7px 0 0 var(--bo))}
-/* portretfoto als polaroid */
-.polaroid{max-width:440px;margin:0 auto;background:#fff;padding:18px 18px 74px;border-radius:3px;box-shadow:0 16px 38px rgba(57,21,21,.17);transform:rotate(-2.5deg)}
-.polaroid .portrait{min-height:0;aspect-ratio:4/5;border-radius:1px}
-.polaroid + .hallo{max-width:440px;margin:0 auto;padding-top:14px}
-@media(max-width:640px){.polaroid{padding:12px 12px 52px;margin:0 8px}}
-.pijlknop .hand svg.pijl-smal{display:none}
-@media(max-width:640px){.pijlknop .hand svg.pijl-breed{display:none}.pijlknop .hand svg.pijl-smal{display:block}}
+/* projectfilter */
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filter button{font:500 15px "Albert Sans",sans-serif;color:var(--bo);background:none;border:1px solid var(--bo);border-radius:999px;padding:9px 20px;cursor:pointer}
+.filter button[aria-pressed=true]{background:var(--bo);color:var(--cr)}
+.projecten .werk .card[hidden]{display:none}
+/* projectpagina: render past op één scherm */
+.galerij img,.wrap img.big{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 32px);max-height:calc(100svh - 32px);aspect-ratio:auto;margin-left:auto;margin-right:auto}
+.kort{max-width:640px;margin:0;padding:0 var(--pad) 32px;font-size:20px}
+/* portretfoto */
+.about .portrait{width:100%;max-width:440px;min-height:0;aspect-ratio:4/5;margin:0 auto}
+.projecten .grid3.werk{margin-top:0;padding-top:0;padding-bottom:0}
+/* scrollband projecten op home */
+.band.werk{display:flex;grid-template-columns:none;gap:12px;padding:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.band.werk::-webkit-scrollbar{display:none}
+.band.werk .card{flex:0 0 calc((100% - 24px)/3.25);scroll-snap-align:start}
+@media(max-width:900px){.band.werk .card{flex-basis:44%}}
+@media(max-width:600px){.band.werk .card{flex-basis:80%}}
+.band-knoppen{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.band-knoppen button{width:44px;height:44px;border-radius:50%;border:1px solid var(--bo);background:none;color:var(--bo);font:400 18px "Albert Sans",sans-serif;cursor:pointer}
+.band-knoppen button:hover{background:var(--bo);color:var(--cr)}
+.band-knoppen button:disabled{opacity:.3;cursor:default;background:none;color:var(--bo)}
+.droomblok .tekst .script{font-size:18px}
+/* projectpagina: beelden en tekst verspreid */
+.spread{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,9vw,140px);align-items:stretch;padding:clamp(24px,4vw,56px) var(--pad) clamp(60px,9vw,130px)}
+.spread figure{margin:0}
+.spread img{display:block;width:100%;object-fit:cover;border-radius:3px}
+.spread .links{display:flex;flex-direction:column;justify-content:space-between;gap:56px}
+.spread .kop{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.spread .terug{font-weight:600;font-size:15px;text-decoration:none}
+.spread h1{font-size:clamp(44px,6vw,88px);line-height:1}
+.spread .kort{padding:0;max-width:420px}
+.spread .klein img{aspect-ratio:3/2}
+.spread .groot img{aspect-ratio:1/1;max-height:calc(100svh - 90px)}
+.spread figcaption{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-top:16px}
+.spread figcaption b{display:block;font-weight:500;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+.spread figcaption i{display:block;font-style:normal;font-size:15px;color:var(--or);margin-top:2px}
+.spread figcaption small{font-size:14px;letter-spacing:.08em}
+.spread.om{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;padding-top:0}
+.spread .breed img{aspect-ratio:16/9}
+.spread .verhaal p{margin:14px 0 0}
+.spread .droomtekst{margin-top:48px;border-top:1px solid var(--bo);padding-top:28px}
+@media(max-width:860px){.spread,.spread.om{grid-template-columns:1fr;gap:40px}.spread .links{gap:32px}.spread .groot img{aspect-ratio:4/5;max-height:none}.spread .klein img,.spread .breed img{aspect-ratio:4/3}}
+/* zandkleur als achtergrond */
+/* projectenoverzicht: rustig raster met veel lucht */
+.projecten .grid3.werk{gap:clamp(48px,6vw,88px) clamp(28px,3.5vw,56px)}
+.projecten .werk .card .ph,.projecten .werk .card img{aspect-ratio:3/2}
+@media(max-width:600px){.projecten .grid3.werk{gap:40px}}
+.projecten .filter{margin-bottom:clamp(20px,3vw,40px)}
+/* droombeeld: foto over de volle breedte met grote tekst */
+.dream .txt{max-width:490px}
+.dream .woord{display:block;color:var(--or);transition:opacity .3s,transform .3s}
+.dream .woord.weg{opacity:0;transform:translateY(8px)}
 
-@media(max-width:640px){.cta .pijlknop{margin-top:64px}}
-@media(max-width:360px){.cta .pijlknop .hand{right:calc(100% - 40px)}}
+/* projectnaam met soort, droomblok, portret */
+h1 .soort{display:block;font-family:'Albert Sans',sans-serif;font-weight:300;font-size:1.15rem;letter-spacing:0;margin-top:.5em}
+.about .portrait{overflow:hidden;padding:0}
+.about .portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.projectdroom .h3{font-size:clamp(32px,3.6vw,52px);line-height:1.05}
+.projectdroom .verhaal p{font-size:1.1rem}
+
+.werk.hoe{grid-template-columns:1fr 1.2fr;align-items:center}
+.hoe figure{margin:0}
+.hoe figure img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
+@media(max-width:900px){.werk.hoe{grid-template-columns:1fr}}
+
+/* over mij */
+.about,.werk.hoe{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,7vw,110px);align-items:center;max-width:1280px;margin:0 auto}
+.about{padding-top:clamp(24px,3vw,44px);padding-bottom:clamp(56px,6vw,88px)}
+.about h1{font-size:clamp(40px,4.8vw,66px);line-height:1.02}
+.about .txt p{max-width:30em;font-size:18px}
+.about .portrait,.hoe figure{width:100%;max-width:500px}
+.about .portrait{margin:0 0 0 auto;border-radius:3px}
+.hoe-band{background:var(--sa)}
+.werk.hoe{padding-top:clamp(56px,6vw,96px);padding-bottom:clamp(56px,6vw,96px)}
+.hoe .h3{font-size:clamp(34px,3.8vw,52px)}
+.hoe .txt p{max-width:30em}
+.hoe .btn-line,.hoe .btn-line:hover{background:var(--cr)}
+@media(max-width:900px){.about,.werk.hoe{grid-template-columns:1fr}.about .portrait,.hoe figure{margin:0;max-width:none}}
+.spread.droomrij{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;padding-top:0}
+@media(max-width:860px){.spread.droomrij{grid-template-columns:1fr}.spread.droomrij figure{order:-1}}
+
+/* droom onder locatie en type */
+.spread .kop .verhaal{border-top:1px solid var(--bo);padding-top:24px;margin-top:8px;max-width:460px}
+.spread .kop .verhaal .h3{font-size:clamp(28px,2.6vw,38px)}
+.spread.om.solo figure{grid-column:1/-1;width:64%;justify-self:center}
+@media(max-width:860px){.spread.om.solo figure{width:100%}}
+.spread.om.duo{align-items:start}
+.spread.om.duo figure+figure{margin-top:120px}
+.spread.om.duo figure+figure img{aspect-ratio:4/5}
+@media(max-width:860px){.spread.om.duo figure+figure{margin-top:0}.spread.om.duo figure+figure img{aspect-ratio:4/3}}

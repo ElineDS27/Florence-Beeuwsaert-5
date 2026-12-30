@@ -29,3 +29,20 @@
     var n=f.querySelector('.note');if(n)n.textContent='Je mailprogramma opent nu met je bericht. Verstuur het daar nog even.';
   });}
 })();
+
+/* projecten filteren */
+document.querySelectorAll('.filter button').forEach(function(b){b.addEventListener('click',function(){
+  var f=b.getAttribute('data-f');
+  document.querySelectorAll('.filter button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  document.querySelectorAll('.projecten .card').forEach(function(c){c.hidden=f!=='alle'&&c.getAttribute('data-type').split(' ').indexOf(f)<0});
+  if(window.ScrollTrigger)window.ScrollTrigger.refresh();
+})});
+
+/* scrollband: pijltjes */
+(function(){
+  var band=document.querySelector('.band'),btns=document.querySelectorAll('.band-knoppen button');
+  if(!band)return;
+  function stand(){btns[0].disabled=band.scrollLeft<5;btns[1].disabled=band.scrollLeft>band.scrollWidth-band.clientWidth-5}
+  btns.forEach(function(b){b.addEventListener('click',function(){var c=band.querySelector('.card');band.scrollBy({left:(c.offsetWidth+12)*b.getAttribute('data-d'),behavior:'smooth'})})});
+  band.addEventListener('scroll',stand,{passive:true});window.addEventListener('resize',stand);window.addEventListener('load',stand);stand();
+})();
